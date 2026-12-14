@@ -1,7 +1,139 @@
 html, body {
   margin: 0;
-  padding: 0;
+  padding: 20px;
 }
+
+@font-face {
+  font-family: oyatsupokke;
+  src: url(assets/fonts/oyatsupokke.woff);
+}
+
+@font-face {
+  font-family: kiwimaru;
+  src: url(assets/fonts/KiwiMaru-Regular.woff);
+}
+
+* {
+  font-family: oyatsupokke;
+  font-size: 22px;
+  color: #a75a52;
+  text-decoration: none;
+}
+
+h1 {
+  font-size: 100px;
+  margin: 10px 10px -45px -30px;
+  text-align: left;
+}
+
+h2 {
+  font-family: kiwimaru;
+  font-size: 40px;
+  margin: 0 0 0 0;
+}
+
+p {
+  font-family: kiwimaru;
+  font-size: 18px;
+}
+
+body {
+  background-color: white;
+  background: url("assets/bg.png");
+  background-size: 120px
+}
+
 canvas {
   display: block;
+  padding: 20px;
+  margin: auto;
+}
+
+.container {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 10px;
+  position: relative;
+  display: grid;
+  grid-template-areas:
+      "header header"
+      "navigation main"
+      "footer footer";
+  grid-template-columns: 1fr minmax(0, 3fr);
+  grid-gap: 20px 25px;
+  padding: 30px;
+  background-color: #ffffff;
+  border-image: url("assets/border.png") 20% / 60px / 5;
+  border-style: solid;
+}
+
+.header, .navigation, .maincontent, .intro {
+  position: relative;
+  background-color: #fff7f5;
+  background-size: cover;
+  background-position: center;
+  border: black 2px solid;
+  border-width: 30px;
+  border-image: url("assets/border2.png") 20% / 30px;
+}
+
+.header {
+  padding: 10px 20px 10px;
+  grid-area: header;
+  display: flex;
+  text-align: center;
+  border-width: 5px;
+  background-image: url("assets/topdesign.png");
+  background-repeat: repeat-x;
+  background-size: 100px;
+  background-position-y: 0px;
+}
+
+.navigation {
+  grid-area: navigation;
+  display: block;
+  height: max-content;
+}
+
+.navigation ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.maincontent {
+  grid-area: main;
+  display: grid;
+  grid-template-areas:
+      "intro image1"
+      "intro image2";
+  grid-template-columns: 3fr minmax(0, 2fr);
+  grid-gap: 10px 10px;
+}
+
+.intro {
+  grid-area: intro;
+  border-width: 20px;
+  border: none;
+  border-image: none;
+}
+
+#main1 {
+  grid-area: image1;
+  display: block;
+  width: 270px;
+}
+
+#main2 {
+  grid-area: image2;
+  display: block;
+  width: 220px;
+}
+
+#top {
+  text-align: center;
 }
