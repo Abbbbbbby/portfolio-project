@@ -1,0 +1,4 @@
+.maincontent {
+  grid-area: main;
+  display: flex;
+}
