@@ -122,6 +122,10 @@ canvas {
   border-image: none;
 }
 
+.introduction {
+  font-size: 18px;
+}
+
 #main1 {
   grid-area: image1;
   display: block;
@@ -130,6 +134,7 @@ canvas {
 
 #main2 {
   grid-area: image2;
+  margin-left: 10px;
   display: block;
   width: 220px;
 }

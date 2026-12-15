@@ -5,40 +5,113 @@
     <script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.1/dist/p5.sound.min.js"></script>
     
     <link rel="stylesheet" type="text/css" href="../style.css">
+    <link rel="stylesheet" type="text/css" href="style.css">
     <meta charset="utf-8" />
 
   </head>
   <body>
-    <div id="sketch-holder"></div>
-    <div class="container">
-      <div class="header">
-        <img src="../assets/homebanner.png" style="height: 120px;"/>
-      </div>
-      <div class="navigation">
-        <div class="buttons">
-          <div class="home">
-            <a href="../index.html">home</a>
-          </div>
-          <div class="gallery">
-            <a href="/gallery/">gallery♡</a>
-          </div>
-          <div class="concepts">
-            <a href="../concepts/">concepts</a>
-          </div>
-          <div class="about">
-            <a href="../about/">about</a>
-          </div>
-          <div class="interests">
-            <a href="../interests/">interests</a>
-          </div>
-          <div class="misc">
-            <a href="../misc/">misc</a>
+    <main>
+      <a id="top"></a>
+      <div class="container">
+        <div class="header">
+          <img src="../assets/homebanner.png" style="height: 120px;"/>
+        </div>
+        <div class="navigation">
+          <div class="buttons">
+            <div class="home">
+              <a href="../index.html">home</a>
+            </div>
+            <div class="gallery">
+              <a href="/gallery/">gallery♡</a>
+            </div>
+            <div class="concepts">
+              <a href="../concepts/">concepts</a>
+            </div>
+            <div class="about">
+              <a href="../about/">about</a>
+            </div>
+            <div class="interests">
+              <a href="../interests/">interests</a>
+            </div>
+            <div class="misc">
+              <a href="../misc/">misc</a>
+            </div>
           </div>
         </div>
+        <div class="maincontent">
+          <!-- Tab links -->
+          <div class="tab">
+            <button class="tablinks" onclick="openGallery(event, 'Digital Art')">Digital Art</button>
+            <button class="tablinks" onclick="openGallery(event, 'Drawing')">Drawing</button>
+            <button class="tablinks" onclick="openGallery(event, '2D Animation')">2D Animation</button>
+            <button class="tablinks" onclick="openGallery(event, 'Creative Code')">Creative Code</button>
+          </div>
+
+          <!-- Tab content -->
+          <div id="Digital Art" class="tabcontent">
+            <img src="../assets/digital.jpg" style="width: 100%;">
+            <p>This is a pretty old piece, back from my senior year of high school. I still enjoy it though, mainly because of the
+              color use and the rendering. I'd like to make more stuff like this, but due to school I haven't had the time :C
+            </p>
+          </div>
+
+          <div id="Drawing" class="tabcontent">
+            <img src="../assets/drawing.jpg" style="width: 100%;">
+            <p>This is a drawing I did for Principles of Drawing (Fall 2025). It's a trompe l'oeil of my plushies spilling
+              out a box. The method used to create this was having a reference image with a grid drawn above it that corresponded
+              with a grid that was drawn on the drawing paper, thus making it easier to accurately depict every detail. It was
+              challenging, but fun to create.
+            </p>
+          </div>
+
+          <div id="2D Animation" class="tabcontent">
+            <video id="anim" controls width="592" height="411">
+              <source src="../assets/animation.mp4" type="video/mp4">
+              Not supported :C
+            </video>
+            <p>This is an animation I made for my 2D Animation class (Fall 2026)! My focus was on character interaction.
+              I like cute scenes, like displaying affection, as well as exploring how character dymanics affect how
+              two characters would interact with each other. I'd like to expand on this more some day, like make the characters
+              more fleshed out design wise, or add on to it.
+            </p>
+          </div>
+
+          <div id="Creative Code" class="tabcontent">
+            <div id="sketch-holder"></div>
+            <p>This is a project I worked on for my Creative Code class (Fall 2026), based on patterns and randomness.
+              The theme I went with was parfaits, as I believe that they hold a lot of different patterns, and that
+              randomness could be applied via the different variations of layers and toppings.<br><br>
+              This project was created using the language L5, based off Lua, but I've recreated it (to the best of my abilities)
+              using p5.js instead. If you'd like to look at the original L5 program, my github repo is for it below!!
+            </p>
+            <a href="https://github.com/Abbbbbbby/L5-project-2">Click Here for GitHub Repository</a>
+          </div>
+        </div>
+          <a href="#top">back to top</a>
       </div>
-      <div class="maincontent">
-      </div>
-        <a href="#top">back to top</a>
-    <!-- <script src="sketch.js"></script> -->
+    </main>
+    <script src="./sketch.js"></script>
+    <script>
+      function openGallery(evt, artName) {
+      // Declare all variables
+      var i, tabcontent, tablinks;
+
+      // Get all elements with class="tabcontent" and hide them
+      tabcontent = document.getElementsByClassName("tabcontent");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+      }
+
+      // Get all elements with class="tablinks" and remove the class "active"
+      tablinks = document.getElementsByClassName("tablinks");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+      }
+
+      // Show the current tab, and add an "active" class to the button that opened the tab
+      document.getElementById(artName).style.display = "block";
+      evt.currentTarget.className += " active";
+      }
+    </script>
   </body>
 </html>
